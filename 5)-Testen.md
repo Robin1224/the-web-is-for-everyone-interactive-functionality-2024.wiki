@@ -2,7 +2,7 @@
 
 ## HTML
 
-### ✅ </h3><script></script>
+### ✅ </h3></html><html onMouseLeave html onMouseLeave="javascript:javascript:alert(1)"></html onMouseLeave>
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/3ccb3675-86a0-42da-ab50-5dcfc6ae62ab)
 
