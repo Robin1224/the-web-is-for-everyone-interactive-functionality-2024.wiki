@@ -19,3 +19,7 @@
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/04bedadb-bd52-4362-a076-93695137f7cc)
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/f7998da5-ebc5-4c84-b079-b293a0467fa2)
+
+![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/b97ff659-7f57-46ba-9b8e-62defcda1d6a)
+
+![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/6a295b66-9b4c-4d23-be29-3ab1350f2eec)
