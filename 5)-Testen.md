@@ -2,7 +2,7 @@
 
 ## HTML
 
-### ✅ </h3><body onLoad body onLoad="javascript:javascript:alert(1)"></body onLoad>
+### ✅ </h3><body onLoad body onLoad="alert(1)">
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/3ccb3675-86a0-42da-ab50-5dcfc6ae62ab)
 
