@@ -2,7 +2,8 @@
 
 ## HTML
 
-### ✅ </h3><body onLoad body onLoad="alert(1)">
+### ✅ <a onmouseover="alert(document.cookie)">xxs link</a>
+<a onmouseover=alert(document.cookie)>xxs link</a>
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/3ccb3675-86a0-42da-ab50-5dcfc6ae62ab)
 
