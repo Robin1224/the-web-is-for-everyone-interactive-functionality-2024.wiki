@@ -1,14 +1,38 @@
 # Can I Use
 
-### HTML
+## HTML
+
+### <nav>
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/3ccb3675-86a0-42da-ab50-5dcfc6ae62ab)
 
+Goed ondersteund, geen fallback plan nodig
+
+### formaction
+
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/2e333985-c378-4c6d-b682-174883dc0964)
+
+Goed ondersteund, geen fallback plan nodig
+
+### preconnect
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/0da0777c-c64f-483a-9b1d-198cd96b0493)
 
+Over het algemeen goed ondersteund, maar kan een fallback implementeren met `dns-prefetch`. Dit doet ongeveer hetzelfde (maar dan iets minder goed), en is beter ondersteund. Dit ziet er in mijn code zo uit:
+
+```html
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fallback met dns-prefetch, voor als preconnect niet ondersteund wordt -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" crossorigin />
+```
+
+### crossorigin
+
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/21e4a76b-6611-4f46-850c-024b17b810be)
+
+Goed ondersteund, geen fallback plan nodig. Als het niet ondersteund wordt, kan het zijn dat het preconnect attribuut genegeerd wordt. Dit zorgt voor een laadtijd die hooguit 100-500ms langer is. Jammer, maar acceptabel.
 
 ### CSS
 
