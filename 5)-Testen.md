@@ -36,37 +36,37 @@ Goed ondersteund, geen fallback plan nodig. Als het niet ondersteund wordt, kan 
 
 ## CSS
 
-### flexbox
+### ✅ flexbox
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/0e9c52c7-a0f2-4720-a1fc-7e676fbcbe5b)
 
 Goed ondersteund, geen fallback plan nodig
 
-### justify-content
+### ✅ justify-content
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/fe298c80-dd1b-4da6-80d4-c83988462827)
 
 Goed ondersteund, geen fallback plan nodig
 
-### flex-shrink
+### ✅ flex-shrink
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/04bedadb-bd52-4362-a076-93695137f7cc)
 
 Goed ondersteund, geen fallback plan nodig
 
-### height: auto
+### ✅ height: auto
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/f7998da5-ebc5-4c84-b079-b293a0467fa2)
 
 Goed ondersteund, geen fallback plan nodig
 
-### :root
+### ✅ :root
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/b97ff659-7f57-46ba-9b8e-62defcda1d6a)
 
 Goed ondersteund, geen fallback plan nodig
 
-### flex-wrap
+### ✅ flex-wrap
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/6a295b66-9b4c-4d23-be29-3ab1350f2eec)
 
