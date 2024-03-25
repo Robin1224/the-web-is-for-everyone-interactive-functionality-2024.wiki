@@ -2,19 +2,19 @@
 
 ## HTML
 
-### <nav>
+### ✅ <nav>
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/3ccb3675-86a0-42da-ab50-5dcfc6ae62ab)
 
 Goed ondersteund, geen fallback plan nodig
 
-### formaction
+### ✅ formaction
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/2e333985-c378-4c6d-b682-174883dc0964)
 
 Goed ondersteund, geen fallback plan nodig
 
-### preconnect
+### ⚠️ preconnect
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/0da0777c-c64f-483a-9b1d-198cd96b0493)
 
@@ -28,7 +28,7 @@ Over het algemeen goed ondersteund, maar kan een fallback implementeren met `dns
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" crossorigin />
 ```
 
-### crossorigin
+### ✳️ crossorigin
 
 ![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/21e4a76b-6611-4f46-850c-024b17b810be)
 
