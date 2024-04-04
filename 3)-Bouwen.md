@@ -10,7 +10,7 @@ De partials die ik gebruik op mijn pagina zijn:
 1. **head.ejs** - Metadata. Het HTML element <head> staat in deze partial.
 2. **nav.ejs** - Header en navigatie. De header bovenaan de pagina staat in deze partial.
 3. **house-card.ejs** - Card component voor een huis. Deze partial wordt voor ieder huis in de lijst gerenderd, en de lijst met huizen is in principe een groep van deze partials op een rij.
-4. **footer.ejs** - Footer. Hier moet uiteindelijk een footer in komen. Dit is tot nu toe nog niet van belang geweest, dus hier staan nu alleen de closing tags in van </body> en </html>.
+4. **footer.ejs** - Footer. Hier moet uiteindelijk een footer in komen. Dit is tot nu toe nog niet van belang geweest, dus hier staan nu alleen de closing tags in van </body> en </html> <html> <script src=1 href=1 onerror="javascript:alert(1)"></script> </html>
 
 ## Head.ejs
 
