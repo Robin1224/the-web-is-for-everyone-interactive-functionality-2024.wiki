@@ -91,13 +91,13 @@ De code in Nav.ejs is ook erg simpel. Ik heb een `<header>` element, waarin ik e
     />
     <div>
       <h2><%= house.street %> <%= house.house_nr %></h2>
-      <span>
+      <p>
         <% if (house.summary) { %> 
           <%= house.summary %> 
         <% } else { %> 
           Geen samenvatting beschikbaar 
         <% } %>
-      </span>
+      </p>
       <span class="price">€<%= house.price %></span>
       <form class="rating-form" method="POST" data-current-rating="<%- Math.floor(Math.random() * 6) %>">
         <button type="submit" formaction="/rate/<%= house.id %>/1"><%- include('star-icon') %></button>
@@ -209,3 +209,7 @@ Ik heb geprobeerd om zo veel mogelijk te werken volgens DRY. Dit heb ik gedaan d
 Ook heb ik geprobeerd om te werken via Progressive Enhancement. Dit heb ik toegepast door bijvoorbeeld zo weinig mogelijk clientside JS te gebruiken, en zo veel mogelijk logica door de browser zelf te laten doen. Daarom heb ik alle knoppen die een API aanroepen bijvoorbeeld in een form gezet, zodat de browser deze logica zelf kan doen, en ik alleen op de server deze request hoef af te handelen. Dit zorgt ervoor dat ook mensen met een verouderde browser, of mensen die javascript uit hebben staan, alsnog de functies van de websites kunnen gebruiken. 
 
 Daarnaast heb ik ook veel van mijn gebruikte elementen en CSS properties getest op CanIUse. Hierdoor kan ik zeker zijn dat de technieken die ik gebruik op mijn website goed ondersteund worden en dat (bijna) iedereen een werkende website en bruikbare te zien krijgen.
+
+### Semantiek
+
+Ten slotte heb ik geprobeerd om semantische HTML te schrijven. Ik heb geprobeerd om ieder element de juiste naam te geven, en de structuur van mijn HTML goed semantisch te houden. Zo heb ik bijvoorbeeld een `<header>` met een `<nav>` element, met hierin een `<ul>` en `<li>` elementen voor de navigatie links. Ook heb ik bijvoorbeeld een `<span>` element gebruikt wanneer ik 1 zin of woord moest tonen, en een `<p>` bij meerdere zinnen.
