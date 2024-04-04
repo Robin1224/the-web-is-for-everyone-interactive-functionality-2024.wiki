@@ -13,6 +13,8 @@ De partials die ik gebruik op mijn pagina zijn:
 4. **star-icon.ejs** - Een SVG van een ster. Dit staat in een partial zodat ik de SVG als inline HTML kon gebruiken, maar alsnog makkelijk meerdere keren kon aanroepen.
 5. **foot.ejs** - Footer. Hier moet uiteindelijk een footer in komen. Dit is tot nu toe nog niet van belang geweest, dus hier staan nu alleen de closing tags in van `</body>` en `</html>`
 
+# Code
+
 ## Head.ejs
 
 ```html
