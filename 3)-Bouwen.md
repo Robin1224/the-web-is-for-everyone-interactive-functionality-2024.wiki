@@ -142,7 +142,48 @@ Het star-icon.ejs component is alleen een SVG. Deze staat in een partial zodat i
 
 Het foot.ejs component is in principe nog leeg. Hier moet uiteindelijk een footer komen, maar dit was tot nu toe nog niet van belang. Daarom is dit component op dit moment alleen nog de closing tags van `</body>` en `</html>`
 
-## JS
+## CSS
+
+### Ratings
+
+```css
+/* Fill rating stars up to current rating count */
+/* Explanation: https://stackoverflow.com/a/74145405 (CC BY-SA 4.0) */
+
+.rating-form[data-current-rating="1"] > button:not( :nth-child( 1 ) ~ button )  {
+  color: var(--primary-color);
+}
+
+.rating-form[data-current-rating="2"] > button:not( :nth-child( 2 ) ~ button ) {
+  color: var(--primary-color);
+}
+
+.rating-form[data-current-rating="3"] > button:not( :nth-child( 3 ) ~ button )  {
+  color: var(--primary-color);
+}
+
+.rating-form[data-current-rating="4"] > button:not( :nth-child( 4 ) ~ button )  {
+  color: var(--primary-color);
+}
+
+.rating-form[data-current-rating="5"] > button:not( :nth-child( 5 ) ~ button )  {
+  color: var(--primary-color);
+}
+```
+
+Mijn CSS is over het algemeen niet zo bijzonder, maar in de ratings interactie heb ik wel een data attribuut toegepast, samen met een iets ingewikkeldere selector, om zo de huidige rating van het huis te kunnen tonen.
+
+In de HTML van het house-card.ejs component, zet ik een data attribuut op het form element van de ratings genaamd `data-current-rating`. Op dit moment is er nog geen back-end infrastructuur voor de ratings, dus heb ik ervoor gekozen om dit een willekeurig getal te maken tussen de 0 en de 5, om te kunnen aantonen dat het wel werkt. Uiteindelijk moet dit nummer natuurlijk uit de database gehaald worden.
+
+Vervolgens heb ik in de CSS een aantal selectors staan, ieder voor een bepaalde rating. Deze selector bestaat eigenlijk uit twee delen. Eerst selecteer ik de forms die het data attribuut hebben met een bepaalde value, bijvoorbeeld 3. Vervolgens gebruik ik de first-child selector om de knoppen te selecteren binnen deze forms, in dit geval dus alle knoppen in de forms met een rating van 3.
+
+Op deze knoppen voer ik dan de tweede selector uit, `button:not( :nth-child( 3 ) ~ button )`. Deze selector werkt zo:
+
+1. ☆☆★☆☆ - `:nth-child( 3 )` - Selecteer het laatste element in de lijst die nog gemarkeerd moet worden
+2. ☆☆☆★★ - `:nth-child( 3 ) ~ li` - Markeer alle elementen die hierna komen
+2. ★★★☆☆ - `:not( :nth-child( 3 ) ~ li )` - Inverteer dit, zorg ervoor dat juist deze elementen _niet_ gemarkeerd zijn
+
+## Javascript
 
 ### clientside
 
