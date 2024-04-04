@@ -144,6 +144,31 @@ Het foot.ejs component is in principe nog leeg. Hier moet uiteindelijk een foote
 
 ## JS
 
+### clientside
+
+```js
+const numberWithPeriods = (value) => {
+  return value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+};
+
+prices = document.querySelectorAll(".price");
+
+prices.forEach((price) => {
+  const priceValue = price.innerHTML.toString().replace("€", "");
+  price.innerHTML = `€${numberWithPeriods(priceValue)}`;
+});
+```
+
+Ik heb in deze sprint weinig clientside JS gebruikt. De enige clientside JS die ik wel heb staat in `public/scripts/main.js`.
+
+Deze code is bedoeld om de nummers in de huisprijs leesbaarder te maken. Eerst maak ik een functie aan die punten in een nummer zet per duizenden (bijv 5000 -> 5.000). Dit doe ik met een regex expressie. Deze expressie werkt zo:
+
+![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/9c7d89f2-464d-4736-a2c3-e581fb725d9a)
+
+Vervolgens haal ik de prijs uit het `<span>` element in de card component, en haal ik daar eerst het euro teken vanaf, omdat dit niet werkt met de eerder gemaakte functie. Vervolgens voer ik de functie uit op dit nummer, en voeg ik het euro teken weer opnieuw toe.
+
+Zo is de prijs makkelijker leesbaar, maar is het alsnog te zien op browsers die JS niet enabled hebben. De reden dat dit op de client gebeurt en niet op de server, is zodat de prijs een nummer blijft, in plaats van een string.
+
 ### server.js
 
 Mijn server.js bestand is over het algemeen vrij standaard. Wel heb ik twee POST routes aangemaakt voor het verwijderen van een huis uit de lijst en het raten. Helaas heb ik het verwijderen van een huis echter niet aan de praat gekregen, en was er nog geen rating ondersteuning aangemaakt in de data layer in Directus.
@@ -171,3 +196,16 @@ app.post("/delete/:id", function (request, response) {
 });
 ```
 
+## Conventies
+
+Ik heb in deze sprint geprobeerd om zo veel mogelijk te denken aan de principes en conventies die aan ons aangeboden zijn.
+
+### DRY
+
+Ik heb geprobeerd om zo veel mogelijk te werken volgens DRY. Dit heb ik gedaan door bijvoorbeeld HTML code die meerdere keren voorkomt in partials te zetten. Zo heb ik bijvoorbeeld de card component in een partial gezet, en roep ik deze aan voor ieder item in de huizenlijst, en roep ik binnen deze card component weer meerdere keren een partial aan waarin ik de ster SVG gezet heb.
+
+### Progressive Enhancement
+
+Ook heb ik geprobeerd om te werken via Progressive Enhancement. Dit heb ik toegepast door bijvoorbeeld zo weinig mogelijk clientside JS te gebruiken, en zo veel mogelijk logica door de browser zelf te laten doen. Daarom heb ik alle knoppen die een API aanroepen bijvoorbeeld in een form gezet, zodat de browser deze logica zelf kan doen, en ik alleen op de server deze request hoef af te handelen. Dit zorgt ervoor dat ook mensen met een verouderde browser, of mensen die javascript uit hebben staan, alsnog de functies van de websites kunnen gebruiken. 
+
+Daarnaast heb ik ook veel van mijn gebruikte elementen en CSS properties getest op CanIUse. Hierdoor kan ik zeker zijn dat de technieken die ik gebruik op mijn website goed ondersteund worden en dat (bijna) iedereen een werkende website en bruikbare te zien krijgen.
