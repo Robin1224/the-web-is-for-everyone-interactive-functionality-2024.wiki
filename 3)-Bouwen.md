@@ -15,7 +15,9 @@ De partials die ik gebruik op mijn pagina zijn:
 
 # Code
 
-## Head.ejs
+## HTML
+
+### Head.ejs
 
 ```html
 <!DOCTYPE html>
@@ -40,7 +42,7 @@ Wat wel opvallend is, is dat ik een google font gebruik, en hiernaar link met he
 
 Preconnect is erg goed ondersteund, maar om toch nog een fallback te hebben voor browsers die het niet ondersteunen, heb ik dezelfde regels ook met "dns-prefetch" geschreven. Dit doet in principe hetzelfde, alleen is het iets minder snel en modern. Als de browser "preconnect" wel ondersteunt, dan negeert het de "dns-prefetch" regels.
 
-## Nav.ejs
+### Nav.ejs
 
 ```html
 <header>
@@ -75,7 +77,7 @@ Preconnect is erg goed ondersteund, maar om toch nog een fallback te hebben voor
 
 De code in Nav.ejs is ook erg simpel. Ik heb een `<header>` element, waarin ik een unordered list maak, en hierin vervolgens list items heb neergezet voor de navigatie links.
 
-## House-card.ejs
+### House-card.ejs
 
 ```html
 <li class="house-card">
@@ -121,7 +123,7 @@ In de span hierna check ik of er een beknopte beschrijving is, omdat niet ieder 
 
 Ten slotte maak ik een form aan voor het rating systeem. In deze form zet ik 5 knoppen, ieder met een `formaction` attribuut. Zo kan ik voor iedere knop een andere submit URL gebruiken, en hiermee dus een andere rating meegeven in de URL, zonder Javascript of aparte submit knop. Volgens CanIUse is dit een goed ondersteund attribuut, maar ik ben er later wel achter gekomen dat dit wellicht beter gedaan kan worden met 5 radio buttons en een aparte submit knop, die via clientside JS verborgen wordt, en een eventListener op de radio buttons om de form te submitten.
 
-## Star-icon.ejs
+### Star-icon.ejs
 
 ```html
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 53.867 53.867" xml:space="preserve">
@@ -139,3 +141,33 @@ Het star-icon.ejs component is alleen een SVG. Deze staat in een partial zodat i
 ```
 
 Het foot.ejs component is in principe nog leeg. Hier moet uiteindelijk een footer komen, maar dit was tot nu toe nog niet van belang. Daarom is dit component op dit moment alleen nog de closing tags van `</body>` en `</html>`
+
+## JS
+
+### server.js
+
+Mijn server.js bestand is over het algemeen vrij standaard. Wel heb ik twee POST routes aangemaakt voor het verwijderen van een huis uit de lijst en het raten. Helaas heb ik het verwijderen van een huis echter niet aan de praat gekregen, en was er nog geen rating ondersteuning aangemaakt in de data layer in Directus.
+
+De code voor de delete POST route ziet er op dit moment als volgt uit, maar helaas werkt het nog niet zoals het zou moeten:
+
+```js
+app.post("/delete/:id", function (request, response) {
+  const id = request.params.id;
+  // Gebruik de request parameter id en haal het juiste huis op
+  fetchJson("https://fdnd-agency.directus.app/items/f_list/6").then((apiData) => {
+    delete apiData.data.houses[id];
+
+    fetch("https://fdnd-agency.directus.app/items/f_list/6", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(apiData),
+    });
+
+    console.log(`Deleted house with id: ${id}`);
+  });
+  response.redirect(303, "/favorieten");
+});
+```
+
