@@ -2,15 +2,16 @@
 
 Mijn pagina heeft de volgende structuur:
 
-![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/2fe23b42-0c49-4444-aefd-8f1e797d1ec9)
+![image](https://github.com/Robin1224/the-web-is-for-everyone-interactive-functionality-2024/assets/81151231/88f8dd12-3c66-47fc-a0df-9f354778aebe)
 
 De pagina zelf heet `favorieten.ejs`, en gebruikt een aantal partials als components.
 De partials die ik gebruik op mijn pagina zijn:
 
-1. **head.ejs** - Metadata. Het HTML element <head> staat in deze partial.
+1. **head.ejs** - Metadata. Het HTML element `<head>` staat in deze partial.
 2. **nav.ejs** - Header en navigatie. De header bovenaan de pagina staat in deze partial.
 3. **house-card.ejs** - Card component voor een huis. Deze partial wordt voor ieder huis in de lijst gerenderd, en de lijst met huizen is in principe een groep van deze partials op een rij.
-4. **footer.ejs** - Footer. Hier moet uiteindelijk een footer in komen. Dit is tot nu toe nog niet van belang geweest, dus hier staan nu alleen de closing tags in van </body> en </html> <html> <script src=1 href=1 onerror="javascript:alert(1)"></script> </html>
+4. **star-icon.ejs** - Een SVG van een ster. Dit staat in een partial zodat ik de SVG als inline HTML kon gebruiken, maar alsnog makkelijk meerdere keren kon aanroepen.
+5. **foot.ejs** - Footer. Hier moet uiteindelijk een footer in komen. Dit is tot nu toe nog niet van belang geweest, dus hier staan nu alleen de closing tags in van `</body>` en `</html>`
 
 ## Head.ejs
 
@@ -31,8 +32,108 @@ De partials die ik gebruik op mijn pagina zijn:
   <body>
 ```
 
-De code in head.ejs is erg simpel. Het is gewoon een normaal HTML <head> element.
+De code in head.ejs is erg simpel. Het is gewoon een normaal HTML `<head>` element.
 
 Wat wel opvallend is, is dat ik een google font gebruik, en hiernaar link met het rel attribuut "preconnect". Dit vertelt de browser dat het meteen al een connectie kan openen naar de google servers, ook als de pagina nog niet geladen is. Dit betekent dat zodra de font aangeroepen wordt, er niet nog een connectie aangemaakt hoeft te worden, maar dat de browser de resource meteen kan ophalen. 
 
 Preconnect is erg goed ondersteund, maar om toch nog een fallback te hebben voor browsers die het niet ondersteunen, heb ik dezelfde regels ook met "dns-prefetch" geschreven. Dit doet in principe hetzelfde, alleen is het iets minder snel en modern. Als de browser "preconnect" wel ondersteunt, dan negeert het de "dns-prefetch" regels.
+
+## Nav.ejs
+
+```html
+<header>
+  <nav>
+    <ul class="nav">
+      <div class="nav-left">
+        <li class="li-logo">
+          <a href="/"><img src="./assets/logo.svg" class="logo" /></a>
+        </li>
+        <li><a href="/">Kopen</a></li>
+        <li><a href="/about">Huren</a></li>
+        <li><a href="/contact">Verkopen</a></li>
+      </div>
+      <div class="nav-right">
+        <li>
+          <a href="/users">
+            <img src="./assets/icons/house.svg"/>
+            <span>Mijn Huis</span>
+          </a>
+        </li>
+        <li>
+          <a href="/profile">
+            <img src="./assets/icons/profile.svg"/>
+            <span>Robin</span>
+          </a>
+        </li>
+      </div>
+    </ul>
+  </nav>
+</header>
+```
+
+De code in Nav.ejs is ook erg simpel. Ik heb een `<header>` element, waarin ik een unordered list maak, en hierin vervolgens list items heb neergezet voor de navigatie links.
+
+## House-card.ejs
+
+```html
+<li class="house-card">
+  <a href="/house/<%= house.id %>">
+    <form method="post" action="/delete/<%= house.id %>">
+      <button type="submit" class="delete-house">X</button>
+    </form>
+    <img
+      src="https://fdnd-agency.directus.app/assets/<%= house.poster_image %>"
+      alt="<%= house.title %>"
+    />
+    <div>
+      <h2><%= house.street %> <%= house.house_nr %></h2>
+      <span>
+        <% if (house.summary) { %> 
+          <%= house.summary %> 
+        <% } else { %> 
+          Geen samenvatting beschikbaar 
+        <% } %>
+      </span>
+      <span class="price">€<%= house.price %></span>
+      <form class="rating-form" method="POST" data-current-rating="<%- Math.floor(Math.random() * 6) %>">
+        <button type="submit" formaction="/rate/<%= house.id %>/1"><%- include('star-icon') %></button>
+        <button type="submit" formaction="/rate/<%= house.id %>/2"><%- include('star-icon') %></button>
+        <button type="submit" formaction="/rate/<%= house.id %>/3"><%- include('star-icon') %></button>
+        <button type="submit" formaction="/rate/<%= house.id %>/4"><%- include('star-icon') %></button>
+        <button type="submit" formaction="/rate/<%= house.id %>/5"><%- include('star-icon') %></button>
+      </form>
+    </div>
+  </a>
+</li>
+```
+
+House-card.ejs is waar het meeste gebeurt. 
+
+Eerst maak ik een list item. Ieder huis in de lijst staat in een list item, en de gehele lijst met huizen is een unordered list. Vervolgens zet ik alles in een link element, zodat de gebruiker op de hele card kan klikken om naar de detailpagina van het huis te gaan. 
+
+Vervolgens heb ik een form met 1 knop. Dit is de delete knop, die op submit een POST request stuurt naar de delete endpoint. Ik gebruik hier een form element, omdat het op vrijwel iedere browser ondersteund is, en ik dan geen clientside JS nodig heb om de knop te laten werken. Zo houd ik rekening met Progressive Enhancement bij het maken van deze knop, en werkt het in vrijwel iedere browser.
+
+Dan heb ik een image van het huis, die ik uit Directus ophaal. Het meeste van de data gebruik ik daarna: ik maak een `<h2>` element aan waar ik het adres van het huis in zet. Dit is in principe de titel van de kaart, omdat huizen natuurlijk geen naam hebben. 
+
+In de span hierna check ik of er een beknopte beschrijving is, omdat niet ieder huis dit heeft. Zo wel, dan toon ik deze. Als dit niet het geval is, dan toon ik een fallback tekst. Ook zet ik de prijs in een `<span>` element.
+
+Ten slotte maak ik een form aan voor het rating systeem. In deze form zet ik 5 knoppen, ieder met een `formaction` attribuut. Zo kan ik voor iedere knop een andere submit URL gebruiken, en hiermee dus een andere rating meegeven in de URL, zonder Javascript of aparte submit knop. Volgens CanIUse is dit een goed ondersteund attribuut, maar ik ben er later wel achter gekomen dat dit wellicht beter gedaan kan worden met 5 radio buttons en een aparte submit knop, die via clientside JS verborgen wordt, en een eventListener op de radio buttons om de form te submitten.
+
+## Star-icon.ejs
+
+```html
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 53.867 53.867" xml:space="preserve">
+  <polygon points="26.934,1.318 35.256,18.182 53.867,20.887 40.4,34.013 43.579,52.549 26.934,43.798 10.288,52.549 13.467,34.013 0,20.887 18.611,18.182 "/>
+</svg>
+```
+
+Het star-icon.ejs component is alleen een SVG. Deze staat in een partial zodat ik hem als inline CSS kan aanroepen, maar alsnog makkelijk meerdere keren kan gebruiken zonder dat mijn HTML onoverzichtelijk wordt.
+
+## Foot.ejs
+
+```html
+  </body>
+</html>
+```
+
+Het foot.ejs component is in principe nog leeg. Hier moet uiteindelijk een footer komen, maar dit was tot nu toe nog niet van belang. Daarom is dit component op dit moment alleen nog de closing tags van `</body>` en `</html>`
